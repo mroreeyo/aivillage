@@ -163,7 +163,7 @@ Run relevant integration or e2e checks when behavior changes.
 ```bash
 git status --short
 git add <intended-files-only>
-git commit -m "feat: add simulation tick use case"
+git commit -m "feat: 시뮬레이션 틱 유스케이스 추가"
 ```
 
 ### Push feature branch
@@ -192,7 +192,7 @@ git config --local user.name "<GIT_AUTHOR_NAME>"
 git config --local user.email "<GIT_AUTHOR_EMAIL>"
 git checkout -b main
 git add .
-git commit -m "chore: initialize AIVillage project"
+git commit -m "chore: AIVillage 프로젝트 초기화"
 git remote add origin git@github.com:<GITHUB_USERNAME>/aivillage.git
 git push -u origin main
 git checkout -b develop
@@ -205,18 +205,21 @@ If the remote already exists, do not overwrite it without explicit user confirma
 
 ## 8. Commit conventions
 
-Use Conventional Commits:
+Use Conventional Commits with type prefixes in English and commit summaries in Korean:
 
 ```text
-feat: add broadcaster chat endpoint
-fix: validate intervention payloads
-refactor: extract memory ranking service
-test: cover simulation tick failure path
-docs: document Git Flow workflow
-chore: configure turborepo pipeline
+docs: 프로젝트 기획 문서와 디자인 참고 자료 추가
+chore: 모노레포 초기 설정 추가
+feat: 마을 대시보드 화면 구현
+fix: NPC 상세 패널 상태 갱신 오류 수정
+test: 시뮬레이션 틱 테스트 추가
+ci: GitHub Actions 기본 검증 워크플로우 추가
+refactor: 메모리 우선순위 계산 서비스 분리
 ```
 
 Rules:
+- use the Conventional Commit type prefix in English (`feat`, `fix`, `docs`, `chore`, `test`, `ci`, `refactor`, etc.),
+- write the commit summary after the colon in Korean,
 - one commit should represent one coherent change,
 - avoid giant mixed commits,
 - do not include generated artifacts unless they are required,
@@ -239,7 +242,7 @@ Before pushing, Codex must confirm:
 [ ] git status contains only intended changes.
 [ ] lint/typecheck/tests were run or the reason they were not run is documented.
 [ ] No secrets or local-only files are staged.
-[ ] Commit message follows Conventional Commits.
+[ ] Commit message uses an English Conventional Commit type prefix with a Korean summary.
 ```
 
 ---
@@ -323,7 +326,7 @@ Constraints:
 - Verify local git user.name and user.email before committing.
 - Verify origin points to my GitHub repository.
 - Use branch <feature/short-scope> from develop unless already on the correct branch.
-- Use a Conventional Commit message.
+- Use a Conventional Commit message with an English type prefix and Korean summary.
 - Do not push to main or develop directly.
 - Do not force push.
 - Do not include AI co-author metadata.

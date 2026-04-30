@@ -122,7 +122,7 @@ If asked to commit or push:
 [ ] origin remote points to the owner repository.
 [ ] Only intended files are staged.
 [ ] No secrets are staged.
-[ ] Commit message follows Conventional Commits.
+[ ] Commit message uses an English Conventional Commit type prefix with a Korean summary.
 [ ] No AI co-author metadata is added unless user explicitly asks.
 ```
 

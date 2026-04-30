@@ -187,6 +187,7 @@ Rules:
 - Commits must be authored with the repository owner's Git identity only.
 - Pushes must go only to the repository owner's GitHub remote.
 - Do not add AI/bot co-author metadata unless explicitly requested.
+- Commit messages must use Conventional Commit type prefixes in English, with the commit summary written in Korean (for example, `docs: 프로젝트 기획 문서와 디자인 참고 자료 추가`).
 - Prefer local Git config; do not run `git config --global` unless explicitly requested.
 - Use Git Flow branches: `main`, `develop`, `feature/*`, `bugfix/*`, `release/*`, `hotfix/*`, `chore/*`.
 - Feature work starts from `develop` and is pushed to a short-lived branch.
