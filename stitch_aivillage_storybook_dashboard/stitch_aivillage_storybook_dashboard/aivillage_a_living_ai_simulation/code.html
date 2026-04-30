@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIVillage - Where Fairytales Come to Life</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#bceecf",
+                        "on-secondary-container": "#004f7d",
+                        "on-tertiary-fixed": "#2d1505",
+                        "surface-dim": "#dddad1",
+                        "secondary": "#106399",
+                        "on-tertiary-container": "#e8bba0",
+                        "outline-variant": "#c0c9c1",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a1d1b4",
+                        "tertiary": "#513420",
+                        "background": "#fdf9f0",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#6b4a35",
+                        "secondary-fixed-dim": "#98cbff",
+                        "outline": "#717973",
+                        "inverse-surface": "#31312b",
+                        "tertiary-fixed": "#ffdbc7",
+                        "on-background": "#1c1c17",
+                        "on-secondary-fixed": "#001d33",
+                        "surface-container": "#f1eee5",
+                        "on-primary-container": "#9fcfb2",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#eabda2",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f4f0e7",
+                        "on-primary-fixed": "#002112",
+                        "surface": "#fdf9f0",
+                        "inverse-primary": "#a1d1b4",
+                        "surface-bright": "#fdf9f0",
+                        "secondary-fixed": "#cee5ff",
+                        "on-tertiary-fixed-variant": "#5f402b",
+                        "on-surface": "#1c1c17",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#3a674f",
+                        "primary": "#14422d",
+                        "secondary-container": "#81c1fd",
+                        "on-primary-fixed-variant": "#224f39",
+                        "surface-container-high": "#ece8df",
+                        "primary-container": "#2d5a43",
+                        "surface-container-highest": "#e6e2d9",
+                        "surface-variant": "#e6e2d9",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004a77",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f7f3ea",
+                        "on-surface-variant": "#414943"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sidebar-width": "280px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "container-max": "1440px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Newsreader"],
+                        "h3": ["Newsreader"],
+                        "h2": ["Newsreader"],
+                        "button": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "h2": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "button": ["15px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["13px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-stone-50/95 dark:bg-stone-950/95 font-serif text-lg font-medium border-b border-orange-100/50 dark:border-emerald-900/30 shadow-sm shadow-stone-200/50 dark:shadow-none">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-bold text-emerald-900 dark:text-emerald-500 font-serif tracking-tight">
+                AIVillage
+            </div>
+<!-- Web Navigation -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-stone-600 dark:text-stone-400 hover:text-emerald-800 dark:hover:text-emerald-200 hover:bg-stone-100/50 dark:hover:bg-stone-800/50 transition-all duration-300 px-3 py-2 rounded-md" href="#">Villagers</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-emerald-800 dark:hover:text-emerald-200 hover:bg-stone-100/50 dark:hover:bg-stone-800/50 transition-all duration-300 px-3 py-2 rounded-md" href="#">Memories</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-emerald-800 dark:hover:text-emerald-200 hover:bg-stone-100/50 dark:hover:bg-stone-800/50 transition-all duration-300 px-3 py-2 rounded-md" href="#">Timeline</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-emerald-800 dark:hover:text-emerald-200 hover:bg-stone-100/50 dark:hover:bg-stone-800/50 transition-all duration-300 px-3 py-2 rounded-md" href="#">Storycast</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-emerald-800 dark:text-emerald-400 font-button text-button hover:bg-stone-100/50 dark:hover:bg-stone-800/50 transition-all duration-300 px-4 py-2 rounded-lg active:scale-95">Login</button>
+<button class="bg-primary text-on-primary font-button text-button px-6 py-3 rounded-lg border-b-2 border-on-primary-fixed-variant hover:bg-primary/90 transition-all duration-300 active:scale-95 shadow-[0_4px_12px_rgba(125,90,68,0.08)]">Enter Village</button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative pt-16 pb-24 lg:pt-32 lg:pb-40 overflow-hidden">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="relative z-10 max-w-2xl">
+<span class="inline-block py-1.5 px-4 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm mb-6 shadow-sm">Welcome to the Simulation</span>
+<h1 class="font-h1 text-h1 text-on-background mb-6 leading-tight">A Living, Breathing AI Fairytale World</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">Step into an emergent AI simulation where every villager has a heart, a memory, and a story to tell.</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-on-primary font-button text-button px-8 py-4 rounded-lg border-b-2 border-on-primary-fixed-variant hover:bg-primary/90 transition-all duration-300 active:scale-95 shadow-[0_4px_12px_rgba(125,90,68,0.08)] flex justify-center items-center gap-2">
+                            Enter the Village
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+<button class="border border-tertiary-container text-tertiary-container font-button text-button px-8 py-4 rounded-lg hover:bg-surface-container transition-all duration-300 active:scale-95 flex justify-center items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">play_circle</span>
+                            Watch Storycast
+                        </button>
+</div>
+</div>
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-[0_12px_32px_rgba(125,90,68,0.12)] border border-surface-container-high group">
+<div class="absolute inset-0 bg-surface-container-highest animate-pulse"></div>
+<img alt="Village Square Illustration" class="w-full h-full object-cover relative z-10 transition-transform duration-700 group-hover:scale-105" data-alt="Cozy, sun-drenched fantasy village square with cobblestones, lush greenery, soft warm sunlight, and friendly townsfolk interacting in a painted storybook style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBNCMWEw4hxBO93weKThGsLw-rP5C6w_LG4AvlsKlScYN_3kiDrXgcKINeUSBI_hd8qpw1ZN6ChSigMZiNYJf9X7Gf0iZeNoUIl0gMb-MezJ7McBpl1zvEyML_K8z6USWty3UcRfw9-9zVMsbl81Kj0EvhZqQLC-f4LdTsrRpuFRr6Rg1uRT2QpJ9z_W2l8lvBcxLrGrN-ggdYKqIdvtv0GxQZVv6gmhtyw2Sbud8thHmV4bS_72qur1dnh6gUh_8u29VypIpYy8xD"/>
+<!-- Decorative floating elements -->
+<div class="absolute top-8 -left-4 w-16 h-16 bg-surface rounded-full shadow-lg border border-surface-variant flex items-center justify-center z-20 animate-bounce" style="animation-duration: 4s;">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div class="absolute bottom-12 -right-6 w-20 h-20 bg-surface rounded-full shadow-lg border border-surface-variant flex items-center justify-center z-20 animate-bounce" style="animation-duration: 5s;">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</div>
+</div>
+<!-- Subtle background decorative blob -->
+<div class="absolute top-0 right-0 w-1/2 h-full bg-surface-container rounded-l-full opacity-50 -z-10 blur-3xl transform translate-x-1/3"></div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-24 bg-surface-container-low relative">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<h2 class="font-h2 text-h2 text-on-background mb-4">A Living, Breathing World</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Every aspect of AIVillage is designed to create a rich, emergent narrative experience.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[280px]">
+<!-- Feature 1: Large Card -->
+<div class="lg:col-span-2 bg-surface rounded-xl p-8 border border-surface-variant shadow-[0_4px_16px_rgba(125,90,68,0.06)] relative overflow-hidden group flex flex-col justify-end">
+<div class="absolute top-0 right-0 w-48 h-48 bg-primary-fixed opacity-20 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-lg flex items-center justify-center mb-auto shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-background mb-3 border-b border-tertiary-container/20 pb-2 inline-block font-semibold">Living Villagers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Independent AI residents with their own goals, schedules, and evolving personalities.</p>
+</div>
+<!-- Feature 2: Tall Card -->
+<div class="lg:row-span-2 bg-surface rounded-xl p-8 border border-surface-variant shadow-[0_4px_16px_rgba(125,90,68,0.06)] relative overflow-hidden group">
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-secondary-container opacity-30 rounded-full -z-10 transition-transform group-hover:scale-125"></div>
+<div class="w-12 h-12 bg-secondary-container text-on-secondary-container rounded-lg flex items-center justify-center mb-8 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-background mb-3 border-b border-tertiary-container/20 pb-2 inline-block font-semibold">Memories &amp; Relationships</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Villagers remember your interactions, forming deep bonds that ripple through the community.</p>
+<!-- Visual cue for memories -->
+<div class="space-y-3 mt-auto">
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-lg">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-xs font-bold">A</div>
+<div class="flex-1">
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-lg">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center text-xs font-bold">B</div>
+<div class="flex-1">
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-1/2"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">handshake</span>
+</div>
+</div>
+</div>
+<!-- Feature 3: Standard Card -->
+<div class="bg-surface rounded-xl p-8 border border-surface-variant shadow-[0_4px_16px_rgba(125,90,68,0.06)] relative overflow-hidden group">
+<div class="w-12 h-12 bg-tertiary-container text-on-tertiary-container rounded-lg flex items-center justify-center mb-6 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-background mb-3 border-b border-tertiary-container/20 pb-2 inline-block font-semibold">Live Storycast</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">A dedicated narrator weaves daily events into a magical live tale, turning data into prose.</p>
+</div>
+<!-- Feature 4: Standard Card -->
+<div class="bg-surface rounded-xl p-8 border border-surface-variant shadow-[0_4px_16px_rgba(125,90,68,0.06)] relative overflow-hidden group">
+<div class="w-12 h-12 bg-primary-fixed-dim text-on-primary-fixed rounded-lg flex items-center justify-center mb-6 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">magic_button</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-background mb-3 border-b border-tertiary-container/20 pb-2 inline-block font-semibold">Guided Evolution</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Influence the village's future through subtle whispers and interventions, without breaking the natural flow.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Preview Section -->
+<section class="py-24 bg-background border-t border-surface-variant">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="inline-block py-1.5 px-4 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm mb-4 border border-outline-variant">Behind the Curtain</span>
+<h2 class="font-h2 text-h2 text-on-background mb-4">The Overseer's Desk</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Elegant tools to observe and subtly guide your living world.</p>
+</div>
+<div class="relative max-w-6xl mx-auto">
+<!-- Base Desk Shadow -->
+<div class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-3/4 h-20 bg-tertiary/10 blur-2xl rounded-full"></div>
+<div class="flex flex-col md:flex-row gap-8 justify-center items-center relative z-10">
+<!-- Mockup 1: World Overview -->
+<div class="bg-surface p-6 rounded-xl border border-surface-variant shadow-[0_16px_40px_rgba(125,90,68,0.15)] w-full max-w-lg transform md:rotate-[-2deg] md:translate-y-4 hover:rotate-0 hover:translate-y-0 transition-all duration-500 hover:z-20">
+<div class="flex items-center gap-2 mb-6 border-b border-surface-variant pb-3">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="font-label-sm text-label-sm text-on-surface-variant ml-2">World Overview</div>
+</div>
+<div class="space-y-6">
+<!-- Mini Map placeholder -->
+<div class="w-full h-40 bg-surface-container rounded-lg overflow-hidden relative border border-surface-variant">
+<div class="absolute inset-0 bg-primary-fixed opacity-10"></div>
+<div class="absolute top-6 left-6 w-8 h-8 bg-primary rounded-full shadow-md flex items-center justify-center border-2 border-surface"><span class="block w-3 h-3 bg-surface rounded-full"></span></div>
+<div class="absolute bottom-8 right-10 w-5 h-5 bg-secondary rounded-full shadow-md border-2 border-surface"></div>
+<div class="absolute top-12 right-16 w-6 h-6 bg-tertiary rounded-full shadow-md border-2 border-surface"></div>
+</div>
+<!-- Mini Stats -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-lg border border-surface-variant">
+<div class="font-label-sm text-xs text-on-surface-variant mb-1">Active Villagers</div>
+<div class="font-h3 text-xl text-primary font-medium">42</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-surface-variant">
+<div class="font-label-sm text-xs text-on-surface-variant mb-1">Current Mood</div>
+<div class="font-h3 text-xl text-secondary font-medium">Joyful</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Mockup 2: Storycast -->
+<div class="bg-surface p-6 rounded-xl border border-surface-variant shadow-[0_16px_40px_rgba(125,90,68,0.15)] w-full max-w-lg transform md:rotate-[2deg] md:-translate-y-4 hover:rotate-0 hover:translate-y-0 transition-all duration-500 hover:z-20">
+<div class="flex items-center gap-2 mb-6 border-b border-surface-variant pb-3">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="font-label-sm text-label-sm text-on-surface-variant ml-2">Live Storycast</div>
+</div>
+<div class="space-y-4 font-serif">
+<div class="p-4 bg-surface-container-lowest rounded border border-tertiary/10">
+<span class="text-tertiary-container font-medium text-sm uppercase tracking-wider">08:00 AM</span>
+<p class="text-on-background text-base mt-2 leading-relaxed">The morning mist clears as Elara steps out of her cottage, holding a fresh loaf of bread.</p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded border border-tertiary/10">
+<span class="text-tertiary-container font-medium text-sm uppercase tracking-wider">09:15 AM</span>
+<p class="text-on-background text-base mt-2 leading-relaxed">A gentle conversation begins near the well. Barnaby seems concerned about the upcoming harvest.</p>
+</div>
+<div class="p-4 bg-primary-fixed/30 rounded border border-primary/20">
+<span class="text-primary font-medium text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                        Live
+                                    </span>
+<p class="text-on-background text-base mt-2 leading-relaxed">The two exchange a hearty laugh, forging a new connection that the village will remember.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-24 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-container"></div>
+<!-- Decorative organic shapes -->
+<div class="absolute top-0 left-0 w-64 h-64 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-50 transform -translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-0 right-0 w-80 h-80 bg-surface-tint rounded-full mix-blend-multiply filter blur-3xl opacity-50 transform translate-x-1/3 translate-y-1/3"></div>
+<div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+<span class="material-symbols-outlined text-on-primary-container text-4xl mb-6" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="font-h1 text-h1 text-on-primary mb-6">Your Village Awaits</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container mb-10 max-w-xl mx-auto">The sun is rising, the villagers are waking up, and the first chapter is ready to be written.</p>
+<button class="bg-surface text-primary font-button text-button px-8 py-4 rounded-lg hover:bg-surface-container-highest transition-all duration-300 active:scale-95 shadow-lg flex justify-center items-center gap-2 mx-auto">
+                    Begin Your Story
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-stone-100 dark:bg-stone-950 text-emerald-900 dark:text-emerald-400 font-serif text-sm w-full py-12 mt-auto border-t border-orange-200/40 dark:border-emerald-900/20">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto gap-6">
+<div class="text-xl font-bold text-emerald-900 dark:text-emerald-500 font-serif">
+                AIVillage
+            </div>
+<nav class="flex flex-wrap justify-center gap-6">
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 underline transition-all opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 underline transition-all opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 underline transition-all opacity-80 hover:opacity-100" href="#">Village Archives</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 underline transition-all opacity-80 hover:opacity-100" href="#">Contact Scribe</a>
+</nav>
+<div class="text-stone-500 dark:text-stone-400 opacity-80 text-center md:text-right">
+                © 2024 AIVillage Simulation. Hand-crafted for storytellers.
+            </div>
+</div>
+</footer>
+</body></html>

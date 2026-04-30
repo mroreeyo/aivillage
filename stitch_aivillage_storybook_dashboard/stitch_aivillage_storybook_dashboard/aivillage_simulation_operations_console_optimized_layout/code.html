@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIVillage - Simulation Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Newsreader:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#a1d1b4",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#3a674f",
+                    "inverse-surface": "#31312b",
+                    "on-tertiary-fixed": "#2d1505",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e6e2d9",
+                    "on-background": "#1c1c17",
+                    "primary-container": "#2d5a43",
+                    "on-secondary-container": "#004f7d",
+                    "secondary-container": "#81c1fd",
+                    "surface-dim": "#dddad1",
+                    "secondary": "#106399",
+                    "tertiary-container": "#6b4a35",
+                    "inverse-primary": "#a1d1b4",
+                    "on-primary-container": "#9fcfb2",
+                    "tertiary-fixed": "#ffdbc7",
+                    "on-secondary-fixed-variant": "#004a77",
+                    "on-primary-fixed": "#002112",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f4f0e7",
+                    "secondary-fixed-dim": "#98cbff",
+                    "surface": "#fdf9f0",
+                    "tertiary-fixed-dim": "#eabda2",
+                    "on-tertiary-fixed-variant": "#5f402b",
+                    "surface-container-highest": "#e6e2d9",
+                    "on-surface": "#1c1c17",
+                    "secondary-fixed": "#cee5ff",
+                    "surface-bright": "#fdf9f0",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f7f3ea",
+                    "on-surface-variant": "#414943",
+                    "tertiary": "#513420",
+                    "on-primary-fixed-variant": "#224f39",
+                    "primary-fixed": "#bceecf",
+                    "surface-container-high": "#ece8df",
+                    "surface-container": "#f1eee5",
+                    "on-tertiary-container": "#e8bba0",
+                    "outline": "#717973",
+                    "on-secondary-fixed": "#001d33",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c0c9c1",
+                    "error-container": "#ffdad6",
+                    "primary": "#14422d",
+                    "background": "#fdf9f0",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "sidebar-width": "280px",
+                    "xs": "4px",
+                    "md": "24px",
+                    "base": "8px",
+                    "sm": "12px",
+                    "container-max": "1440px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "h1": ["Newsreader"],
+                    "h3": ["Newsreader"],
+                    "h2": ["Newsreader"],
+                    "button": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["13px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "h2": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "button": ["15px", {"lineHeight": "1", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 border-b flex justify-between items-center w-full px-6 py-2 bg-stone-50 border-b border-stone-200 shadow-sm shadow-stone-200/50">
+<div class="flex items-center gap-md">
+<span class="text-xl font-bold font-serif text-emerald-900">Chronicle Overseer</span>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+                    Sim Status: Stable
+                </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-md">Tick: 1.0x</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-md">Entities: 42</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="relative cursor-pointer active:scale-95 duration-150 p-2 rounded-full hover:bg-emerald-50 text-emerald-800">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="cursor-pointer active:scale-95 duration-150 p-2 rounded-full hover:bg-emerald-50 text-emerald-800">
+<span class="material-symbols-outlined">query_stats</span>
+</div>
+<div class="cursor-pointer active:scale-95 duration-150 p-2 rounded-full hover:bg-emerald-50 text-emerald-800">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<img alt="Overseer Profile" class="w-8 h-8 rounded-full ml-sm object-cover border border-outline-variant" data-alt="Close-up of a professional wearing round glasses looking thoughtfully, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoyxmRNa-YHypUL_33p_NYUyOT_BNFmhVIMZHLHTmaUHAzaDknnjgkBZbH1DPJ2mq0dFa7Q9Yy2og31XAikqSjIyB_nQdp3NORSBad37Mzgj8Gb3bn4oQJMBAtpezCFK0NqsDvrSftO6zKg2AIElUPEVPqJQcV3gxHg4FyQ0SxLR_C4EuSJRLkNOVSf1CfTPMFjLPrKZvDypKlEKc5-7293q5kz8cgyWsn7s3KgxPFxBkiH1GSaNKwuZdSNGgc7qObw0xzaTixyjoO"/>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col pt-16 w-64 border-r bg-stone-100 border-r border-stone-200 tap-highlight-transparent z-10 hidden md:flex">
+<div class="p-md border-b border-stone-200 mb-base">
+<div class="flex items-center gap-sm mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined fill-icon">dns</span>
+</div>
+<div>
+<h2 class="font-h3 text-h3 text-emerald-800 leading-tight">Sim Engine v1.0</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Operational: Stable</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-button text-button py-2 rounded-md shadow-sm border-b-2 border-primary-container active:translate-y-px active:border-b-0 hover:bg-surface-tint transition-all">
+                    Deploy Entity
+                </button>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-1 px-sm">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md font-serif text-sm tracking-tight bg-stone-200 text-emerald-900 font-semibold border-r-4 border-emerald-700" href="#">
+<span class="material-symbols-outlined">diversity_3</span>
+                            Entities
+                        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md font-serif text-sm tracking-tight text-stone-600 hover:bg-stone-200/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+                            Domain Map
+                        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md font-serif text-sm tracking-tight text-stone-600 hover:bg-stone-200/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">database</span>
+                            Resource Hub
+                        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md font-serif text-sm tracking-tight text-stone-600 hover:bg-stone-200/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+                            Logic Flow
+                        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md font-serif text-sm tracking-tight text-stone-600 hover:bg-stone-200/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+                            Event Archives
+                        </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex ml-0 md:ml-64 p-lg overflow-hidden gap-lg pb-24">
+<!-- Left Column: Active Entities -->
+<div class="w-[280px] flex-shrink-0 flex flex-col bg-surface-container-lowest rounded-lg border border-outline-variant shadow-[0_2px_8px_rgba(125,90,68,0.08)] overflow-hidden">
+<div class="p-md border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-h3 text-h3 text-on-surface border-b border-[#7D5A44] pb-1 inline-block">Active Entities</h3>
+</div>
+<div class="flex-1 overflow-y-auto p-sm space-y-2">
+<!-- Entity Card: Willow (Selected) -->
+<div class="p-3 rounded-md bg-surface-container border border-primary cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-body-lg text-body-lg font-medium text-on-surface">Willow</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal">Baker</p>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-fixed-dim text-on-primary-fixed px-2 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span> Baking
+                            </span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Bakery
+                        </div>
+</div>
+<!-- Entity Card: Barnaby -->
+<div class="p-3 rounded-md bg-surface-container-lowest border border-outline-variant cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-body-lg text-body-lg font-medium text-on-surface">Barnaby</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal">Scout</p>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed px-2 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span> Pathfinding
+                            </span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Forest Path
+                        </div>
+</div>
+<!-- Entity Card: Elara -->
+<div class="p-3 rounded-md bg-surface-container-lowest border border-outline-variant cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-body-lg text-body-lg font-medium text-on-surface">Elara</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal">Elder</p>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-dim text-on-surface-variant px-2 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-outline inline-block"></span> Sleeping
+                            </span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Cottage
+                        </div>
+</div>
+</div>
+</div>
+<!-- Center Column: Event Chronicle -->
+<div class="flex-1 min-w-[500px] flex flex-col bg-surface-container-lowest rounded-lg border border-outline-variant shadow-[0_2px_8px_rgba(125,90,68,0.08)] overflow-hidden">
+<div class="p-md border-b border-outline-variant bg-surface-container-low flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<h3 class="font-h3 text-h3 text-on-surface border-b border-[#7D5A44] pb-1 inline-block">Event Chronicle</h3>
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-3 py-1.5 bg-surface-container-lowest border border-[#7D5A44] rounded-md font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" placeholder="Search events..." type="text"/>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="font-label-sm text-label-sm px-3 py-1.5 rounded-full bg-primary text-on-primary">All</button>
+<button class="font-label-sm text-label-sm px-3 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant hover:bg-surface-variant border border-outline-variant">Social</button>
+<button class="font-label-sm text-label-sm px-3 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant hover:bg-surface-variant border border-outline-variant">Work</button>
+<button class="font-label-sm text-label-sm px-3 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant hover:bg-surface-variant border border-outline-variant">Environment</button>
+<button class="font-label-sm text-label-sm px-3 py-1.5 rounded-full bg-error-container text-on-error-container hover:bg-[#ffb4ab] border border-error ml-auto flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">warning</span> Errors
+                        </button>
+</div>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-highest border-b border-outline-variant z-10">
+<tr>
+<th class="p-3 font-label-sm text-label-sm text-on-surface-variant font-semibold cursor-pointer hover:text-on-surface"><div class="flex items-center gap-1">Time <span class="material-symbols-outlined text-[14px]">arrow_downward</span></div></th>
+<th class="p-3 font-label-sm text-label-sm text-on-surface-variant font-semibold cursor-pointer hover:text-on-surface"><div class="flex items-center gap-1">Entity <span class="material-symbols-outlined text-[14px] text-outline-variant">swap_vert</span></div></th>
+<th class="p-3 font-label-sm text-label-sm text-on-surface-variant font-semibold cursor-pointer hover:text-on-surface"><div class="flex items-center gap-1">Action <span class="material-symbols-outlined text-[14px] text-outline-variant">swap_vert</span></div></th>
+<th class="p-3 font-label-sm text-label-sm text-on-surface-variant font-semibold">Detail</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="border-b border-surface-variant hover:bg-surface-container transition-colors">
+<td class="p-3 text-on-surface-variant">10:42:05</td>
+<td class="p-3 font-medium">Willow</td>
+<td class="p-3"><span class="bg-primary-fixed-dim text-on-primary-fixed px-2 py-0.5 rounded text-sm">Interaction</span></td>
+<td class="p-3">Gathered Flour from Pantry. Inventory updated.</td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container transition-colors bg-surface-container-lowest">
+<td class="p-3 text-on-surface-variant">10:41:30</td>
+<td class="p-3 font-medium">Barnaby</td>
+<td class="p-3"><span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded text-sm">Movement</span></td>
+<td class="p-3">Entered Forest Path region. Visibility reduced.</td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container transition-colors">
+<td class="p-3 text-on-surface-variant">10:40:15</td>
+<td class="p-3 font-medium">System</td>
+<td class="p-3"><span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded text-sm">Weather</span></td>
+<td class="p-3">Temperature increased by 2 degrees. Light breeze.</td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container transition-colors bg-error-container/30">
+<td class="p-3 text-on-surface-variant">10:39:50</td>
+<td class="p-3 font-medium">Elara</td>
+<td class="p-3"><span class="bg-error text-on-error px-2 py-0.5 rounded text-sm">Pathing Fail</span></td>
+<td class="p-3 text-error">Failed to find path to Well. Navmesh blocked.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: Logic Inspector -->
+<div class="w-[280px] flex-shrink-0 flex flex-col bg-surface-container-lowest rounded-lg border border-outline-variant shadow-[0_2px_8px_rgba(125,90,68,0.08)] overflow-hidden">
+<div class="p-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<h3 class="font-h3 text-h3 text-on-surface border-b border-[#7D5A44] pb-1 inline-block">Logic Inspector</h3>
+<span class="material-symbols-outlined text-outline">memory</span>
+</div>
+<div class="p-md flex-1 overflow-y-auto space-y-6">
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Selected Entity</h4>
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-md border border-surface-variant">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-h3">W</div>
+<div>
+<div class="font-body-lg text-body-lg font-medium text-on-surface">Willow</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">ID: ENT-0842</div>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Current Goal</h4>
+<div class="p-3 bg-surface-container-lowest border border-[#7D5A44] rounded-md font-body-md text-body-md text-on-surface">
+                            Bake the Mystery Loaf
+                        </div>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Current Plan</h4>
+<div class="relative pl-4 border-l-2 border-surface-variant space-y-3">
+<div class="relative">
+<span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="text-on-surface-variant line-through">Gather ingredients</span>
+</div>
+<div class="relative">
+<span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="text-on-surface font-medium">Preheat oven</span>
+</div>
+<div class="relative">
+<span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-surface-variant"></span>
+<span class="text-on-surface-variant">Mix dough</span>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Reasoning</h4>
+<p class="font-body-md text-body-md text-on-surface italic p-3 bg-surface rounded-md border border-surface-variant">
+                            Triggered by memory 'Baker's Secret' and morning hunger state.
+                        </p>
+</div>
+<div class="p-4 bg-primary-container text-on-primary-container rounded-md shadow-inner">
+<h4 class="font-label-sm text-label-sm text-primary-fixed-dim uppercase tracking-wider mb-1">Next Intended Action</h4>
+<p class="font-body-lg text-body-lg font-medium">Gather Flour from Pantry.</p>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Context</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container-highest border border-outline-variant rounded text-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">thermostat</span> Temp Rising</span>
+<span class="px-2 py-1 bg-secondary-fixed border border-secondary-container rounded text-sm text-on-secondary-fixed flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">mood</span> Curious</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-center items-center gap-12 py-3 bg-white/90 border-t border-stone-200 backdrop-blur-md z-50 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] md:hidden">
+<a class="flex flex-col items-center gap-1 text-emerald-500 p-3 hover:text-emerald-600 active:scale-90 transition-all duration-100" href="#">
+<span class="material-symbols-outlined">play_circle</span>
+<span class="font-serif text-[10px] uppercase tracking-widest">Play</span>
+</a>
+<a class="flex flex-col items-center gap-1 bg-emerald-100 text-emerald-800 rounded-full p-3 active:scale-90 transition-all duration-100" href="#">
+<span class="material-symbols-outlined">pause_circle</span>
+<span class="font-serif text-[10px] uppercase tracking-widest">Pause</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-emerald-500 p-3 hover:text-emerald-600 active:scale-90 transition-all duration-100" href="#">
+<span class="material-symbols-outlined">speed</span>
+<span class="font-serif text-[10px] uppercase tracking-widest">Fast Forward</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-emerald-500 p-3 hover:text-emerald-600 active:scale-90 transition-all duration-100" href="#">
+<span class="material-symbols-outlined">restart_alt</span>
+<span class="font-serif text-[10px] uppercase tracking-widest">Reset</span>
+</a>
+</nav>
+<!-- Desktop Bottom Utility Bar -->
+<div class="fixed bottom-0 right-0 w-[calc(100%-280px)] hidden md:flex items-center justify-center p-4 bg-surface-container-lowest border-t border-outline-variant shadow-[0_-4px_16px_rgba(125,90,68,0.05)] gap-4 z-20">
+<div class="flex items-center gap-2 mr-auto pl-lg">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Engine Running</span>
+</div>
+<button class="flex items-center gap-2 px-6 py-3 bg-primary text-on-primary font-button text-button rounded-md shadow-sm border-b-2 border-primary-container active:translate-y-px active:border-b-0 hover:bg-surface-tint transition-all">
+<span class="material-symbols-outlined">pause</span> Pause Simulation
+        </button>
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-highest text-on-surface font-button text-button rounded-md border border-outline-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">step_into</span> Step Tick
+        </button>
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-highest text-error font-button text-button rounded-md border border-outline-variant hover:bg-error-container transition-colors ml-lg">
+<span class="material-symbols-outlined">restart_alt</span> Reset Epoch
+        </button>
+</div>
+</body></html>
